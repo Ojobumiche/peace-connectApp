@@ -5,22 +5,26 @@ __pycache__/
 *.so
 *.egg-info/
 
-# Virtual environment
+# Virtual environments
 venv/
 .venv/
 env/
 
-# Django
-db.sqlite3
+# Django databases and generated files
 *.sqlite3
 media/
 staticfiles/
 
-# Secrets
+# Environment variables and secrets
 .env
 .env.*
+!.env.example
 
-# IDE / OS
+# Database and data backups
+admin_backup.json
+peacecda_data.json
+
+# IDE and operating system
 .vscode/
 .idea/
 .DS_Store
@@ -29,9 +33,7 @@ Thumbs.db
 # Celery
 celerybeat-schedule
 celerybeat.pid
+.celery_tasks/
 
 # Logs
 *.log
-
-# Celery filesystem broker
-.celery_tasks/

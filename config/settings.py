@@ -1,6 +1,9 @@
 from pathlib import Path
 from datetime import timedelta
+from dotenv import load_dotenv
 import os
+
+load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -76,13 +79,22 @@ WSGI_APPLICATION = "config.wsgi.application"
 _DB_URL = os.environ.get("DATABASE_URL", "")
 
 if _DB_URL.startswith("postgres"):
-    import dj_database_url  # pip install dj-database-url
-    DATABASES = {"default": dj_database_url.parse(_DB_URL, conn_max_age=600)}
+    import dj_database_url
+    DATABASES = {
+        "default": dj_database_url.parse(
+            _DB_URL,
+            conn_max_age=600
+        )
+    }
 else:
     DATABASES = {
         "default": {
-            "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": os.getenv("DB_NAME"),
+            "USER": os.getenv("DB_USER"),
+            "PASSWORD": os.getenv("DB_PASSWORD"),
+            "HOST": os.getenv("DB_HOST", "127.0.0.1"),
+            "PORT": os.getenv("DB_PORT", "5432"),
         }
     }
 
